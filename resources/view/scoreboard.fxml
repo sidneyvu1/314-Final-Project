@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="50.0" styleClass="background" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ScoreboardController">
+   <children>
+      <GridPane alignment="CENTER" VBox.vgrow="NEVER">
+         <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="310.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="796.0" minWidth="10.0" prefWidth="664.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="303.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+         </rowConstraints>
+         <children>
+            <BorderPane fx:id="awayDiv">
+               <top>
+                  <Label fx:id="homeTeamName" styleClass="labels" text="HOME NAME" BorderPane.alignment="CENTER" />
+               </top>
+               <center>
+                  <Label fx:id="scoreHome" styleClass="numbers" text="--" BorderPane.alignment="CENTER">
+                     <font>
+                        <Font size="100.0" />
+                     </font>
+                     <BorderPane.margin>
+                        <Insets bottom="100.0" top="100.0" />
+                     </BorderPane.margin>
+                  </Label>
+               </center>
+               <padding>
+                  <Insets bottom="10.0" top="10.0" />
+               </padding>
+            </BorderPane>
+            <BorderPane fx:id="timeAndQrt" GridPane.columnIndex="1">
+               <top>
+                  <Label styleClass="labels" text="TIME" BorderPane.alignment="CENTER">
+                     <BorderPane.margin>
+                        <Insets />
+                     </BorderPane.margin>
+                  </Label>
+               </top>
+               <center>
+                  <Label fx:id="timerLabel" styleClass="numbers" text="--:--" BorderPane.alignment="CENTER" />
+               </center>
+               <padding>
+                  <Insets bottom="10.0" top="10.0" />
+               </padding>
+               <bottom>
+                  <Label fx:id="lastAction" styleClass="labels" text="LAST ACTION" BorderPane.alignment="CENTER" />
+               </bottom>
+            </BorderPane>
+            <BorderPane fx:id="awayDiv1" GridPane.columnIndex="2">
+               <top>
+                  <Label fx:id="awayTeamName" styleClass="labels" text="AWAY NAME" BorderPane.alignment="CENTER" />
+               </top>
+               <center>
+                  <Label fx:id="scoreAway" styleClass="numbers" text="--" BorderPane.alignment="CENTER">
+                     <font>
+                        <Font size="100.0" />
+                     </font>
+                  </Label>
+               </center>
+               <padding>
+                  <Insets bottom="10.0" top="10.0" />
+               </padding>
+            </BorderPane>
+            </children>
+   </GridPane>
+   </children>
+</VBox>
