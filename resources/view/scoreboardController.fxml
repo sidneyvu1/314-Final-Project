@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="50.0" styleClass="background" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ScoreboardController">
+   <children>
+      <GridPane alignment="CENTER" VBox.vgrow="ALWAYS">
+         <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="339.0" minWidth="10.0" prefWidth="310.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="796.0" minWidth="10.0" prefWidth="664.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="397.0" minWidth="10.0" prefWidth="303.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+         </rowConstraints>
+         <children>
+            <BorderPane fx:id="awayDiv">
+               <top>
+                  <Label fx:id="homeTeamName" styleClass="labels" text="HOME NAME" BorderPane.alignment="CENTER" />
+               </top>
+               <center>
+                  <Label fx:id="scoreHome" styleClass="numbers" text="--" BorderPane.alignment="CENTER">
+                     <font>
+                        <Font size="86.0" />
+                     </font>
+                     <BorderPane.margin>
+                        <Insets bottom="100.0" top="100.0" />
+                     </BorderPane.margin>
+                  </Label>
+               </center>
+               <padding>
+                  <Insets bottom="10.0" top="10.0" />
+               </padding>
+               <bottom>
+                  <Button fx:id="updateHomeName" mnemonicParsing="false" onAction="#updateTeamName" text="Set Team Name" BorderPane.alignment="CENTER" />
+               </bottom>
+            </BorderPane>
+            <BorderPane fx:id="timeAndQrt" GridPane.columnIndex="1">
+               <top>
+                  <Label styleClass="labels" text="TIME" BorderPane.alignment="CENTER">
+                     <BorderPane.margin>
+                        <Insets />
+                     </BorderPane.margin>
+                  </Label>
+               </top>
+               <center>
+                  <Label fx:id="timerLabel" styleClass="numbers" text="--:--" BorderPane.alignment="CENTER" />
+               </center>
+               <padding>
+                  <Insets bottom="10.0" top="10.0" />
+               </padding>
+               <bottom>
+                  <Label fx:id="lastAction" styleClass="labels" text="LAST ACTION" BorderPane.alignment="CENTER" />
+               </bottom>
+            </BorderPane>
+            <BorderPane fx:id="awayDiv1" GridPane.columnIndex="2">
+               <top>
+                  <Label fx:id="awayTeamName" styleClass="labels" text="AWAY NAME" BorderPane.alignment="CENTER" />
+               </top>
+               <center>
+                  <Label fx:id="scoreAway" styleClass="numbers" text="--" BorderPane.alignment="CENTER">
+                     <font>
+                        <Font size="96.0" />
+                     </font>
+                  </Label>
+               </center>
+               <padding>
+                  <Insets bottom="10.0" top="10.0" />
+               </padding>
+               <bottom>
+                  <Button fx:id="updateAwayName" mnemonicParsing="false" onAction="#updateTeamName" text="Set Team Name" BorderPane.alignment="CENTER" />
+               </bottom>
+            </BorderPane>
+         </children>
+      </GridPane>
+      <GridPane alignment="CENTER" styleClass="bottomPane" VBox.vgrow="ALWAYS">
+         <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="981.0" minWidth="10.0" prefWidth="981.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="647.0" minWidth="10.0" prefWidth="299.0" />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+         </rowConstraints>
+         <children>
+            <VBox alignment="CENTER" spacing="50.0">
+               <children>
+                  <HBox alignment="CENTER" prefHeight="40.0" prefWidth="758.0" spacing="100.0" styleClass="teamChoice">
+                     <children>
+                        <RadioButton fx:id="homeRadioButton" mnemonicParsing="false" selected="true" text="HOME">
+                           <toggleGroup>
+                              <ToggleGroup fx:id="pointRadioGroup" />
+                           </toggleGroup></RadioButton>
+                        <RadioButton fx:id="awayRadioButton" mnemonicParsing="false" text="AWAY" toggleGroup="$pointRadioGroup" />
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER" prefHeight="56.0" prefWidth="870.0" spacing="20.0" VBox.vgrow="NEVER">
+                     <children>
+                        <Button fx:id="touchdown" alignment="CENTER" mnemonicParsing="false" onAction="#addPoint" text="Touchdown" HBox.hgrow="ALWAYS" />
+                        <Button fx:id="fieldGoal" mnemonicParsing="false" onAction="#addPoint" text="Field Goal" />
+                        <Button fx:id="safetyPoint" mnemonicParsing="false" onAction="#addPoint" text="Safety Point" />
+                        <Button fx:id="extraPoint" mnemonicParsing="false" onAction="#addPoint" text="Extra Point" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            <VBox alignment="CENTER_LEFT" nodeOrientation="RIGHT_TO_LEFT" spacing="25.0" GridPane.columnIndex="1">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#undoLastAction" text="Undo Last Action" />
+                  <Button mnemonicParsing="false" onAction="#clearGame" text="Clear Game" />
+                  <Button fx:id="timerButton" mnemonicParsing="false" onAction="#startStopTimer" text="Start Timer" />
+               </children>
+               <padding>
+                  <Insets left="20.0" right="10.0" />
+               </padding>
+               <GridPane.margin>
+                  <Insets bottom="20.0" top="20.0" />
+               </GridPane.margin>
+            </VBox>
+         </children>
+      </GridPane>
+   </children>
+</VBox>
